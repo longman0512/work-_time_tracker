@@ -1,0 +1,51 @@
+{
+    "general": {
+        "auto_start_tracking": false,
+        "minimize_to_tray": true,
+        "start_with_windows": false
+    },
+    "time_tracking": {
+        "idle_timeout": 300,
+        "auto_pause_on_idle": true,
+        "track_mouse_movement": true,
+        "track_keyboard": true,
+        "track_mouse_clicks": true,
+        "track_mouse_scroll": true
+    },
+    "sleep_detection": {
+        "enabled": true,
+        "sleep_threshold": 5.0,
+        "camera_index": 0,
+        "detection_sensitivity": "medium",
+        "auto_start_monitoring": false
+    },
+    "alerts": {
+        "sound_enabled": true,
+        "alert_sound": "alert_1",
+        "alert_volume": 0.7,
+        "alert_repeat": true,
+        "alert_repeat_interval": 30,
+        "visual_alerts": true,
+        "flash_window": true
+    },
+    "ui": {
+        "theme": "light",
+        "window_position": {
+            "x": 100,
+            "y": 100
+        },
+        "window_size": {
+            "width": 800,
+            "height": 600
+        },
+        "show_statistics": true,
+        "refresh_interval": 1
+    },
+    "data": {
+        "database_path": "data/work_tracker.db",
+        "auto_backup": true,
+        "backup_interval": 24,
+        "max_backup_files": 7,
+        "export_format": "csv"
+    }
+}
