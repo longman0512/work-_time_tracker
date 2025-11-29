@@ -22,59 +22,103 @@ from tkinter import messagebox
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'src'))
 
 def check_dependencies():
-    """Check if all required dependencies are available"""
+    """Check if all required dependencies are available and compatible"""
+    print("Checking dependencies...")
+    
+    # First check NumPy version before importing anything else
+    try:
+        import numpy as np
+        numpy_version = np.__version__
+        print(f"NumPy version: {numpy_version}")
+        
+        # Check for incompatible NumPy versions
+        if numpy_version.startswith('2.') or numpy_version > '1.24.4':
+            error_msg = f"❌ NUMPY COMPATIBILITY ERROR!\n\n"
+            error_msg += f"Found NumPy {numpy_version}, but this application requires NumPy <= 1.24.4\n\n"
+            error_msg += "This error occurs because:\n"
+            error_msg += "• OpenCV was compiled with NumPy 1.x\n"
+            error_msg += "• NumPy 2.x has breaking changes\n"
+            error_msg += "• The _ARRAY_API attribute was removed in NumPy 2.x\n\n"
+            error_msg += "🔧 FIX OPTIONS:\n\n"
+            error_msg += "1. AUTOMATIC FIX (Recommended):\n"
+            error_msg += "   python fix_numpy.py\n\n"
+            error_msg += "2. MANUAL FIX:\n"
+            error_msg += "   pip uninstall numpy opencv-python matplotlib -y\n"
+            error_msg += "   pip install --no-cache-dir numpy==1.24.4\n"
+            error_msg += "   pip install -r requirements.txt\n\n"
+            error_msg += "3. COMPLETE REBUILD:\n"
+            error_msg += "   Delete venv folder and recreate\n"
+            error_msg += "   python -m venv venv\n"
+            error_msg += "   venv\\Scripts\\activate\n"
+            error_msg += "   pip install -r requirements.txt"
+            
+            messagebox.showerror("NumPy Compatibility Error", error_msg)
+            return False
+            
+    except ImportError:
+        messagebox.showerror("Missing NumPy", "NumPy is not installed. Please run: pip install -r requirements.txt")
+        return False
+    
+    # Now check other modules
     required_modules = [
-        'cv2', 'pygame', 'PIL', 'matplotlib', 
-        'sqlite3', 'threading', 'datetime', 'json'
+        ('cv2', 'OpenCV'),
+        ('pygame', 'Pygame'),
+        ('PIL', 'Pillow'),
+        ('matplotlib', 'Matplotlib'),
+        ('sqlite3', 'SQLite3'),
+        ('threading', 'Threading'),
+        ('datetime', 'DateTime'),
+        ('json', 'JSON')
     ]
     
     missing_modules = []
     errors = []
     
-    for module in required_modules:
+    for module, name in required_modules:
         try:
             if module == 'cv2':
                 import cv2
+                print(f"✓ {name} imported successfully")
             elif module == 'PIL':
                 import PIL
+                print(f"✓ {name} imported successfully")
             elif module == 'pygame':
                 import pygame
+                print(f"✓ {name} imported successfully")
             elif module == 'matplotlib':
                 import matplotlib
+                print(f"✓ {name} imported successfully")
             else:
                 __import__(module)
+                print(f"✓ {name} imported successfully")
         except ImportError as e:
-            missing_modules.append(module)
-            errors.append(f"{module}: {e}")
+            missing_modules.append(f"{name} ({module})")
+            errors.append(f"{name}: {e}")
         except AttributeError as e:
-            errors.append(f"{module}: {e}")
+            errors.append(f"{name}: {e}")
+        except Exception as e:
+            errors.append(f"{name}: {e}")
     
-    # Check for numpy compatibility issue
-    try:
-        import numpy as np
-        if hasattr(np, '__version__') and (np.__version__.startswith('2.') or np.__version__ > '1.26.4'):
-            print(f"Warning: NumPy {np.__version__} detected. This will cause compatibility issues.")
-            print("Please run: python fix_numpy.py")
-            errors.append("NumPy version incompatible - run python fix_numpy.py")
-    except:
-        pass
-    
-    if missing_modules or errors:
-        error_msg = "Dependency Issues Found:\n\n"
-        if errors:
-            error_msg += "Errors:\n" + "\n".join(f"• {err}" for err in errors) + "\n\n"
-        if missing_modules:
-            error_msg += f"Missing modules: {', '.join(missing_modules)}\n\n"
+    if missing_modules:
+        error_msg = "❌ MISSING DEPENDENCIES!\n\n"
+        error_msg += "The following modules are missing:\n"
+        error_msg += "\n".join(f"• {module}" for module in missing_modules) + "\n\n"
+        error_msg += "SOLUTION:\n"
+        error_msg += "pip install -r requirements.txt"
         
-        error_msg += "Solution:\n"
-        error_msg += "1. Upgrade requirements:\n"
-        error_msg += "   pip install --upgrade -r requirements.txt\n"
-        error_msg += "2. Or install specific compatible versions:\n"
-        error_msg += "   pip install 'numpy<2.0' opencv-python==4.8.1.78 pygame==2.5.2 Pillow==10.0.1 matplotlib==3.7.2"
-        
-        messagebox.showerror("Dependency Error", error_msg)
+        messagebox.showerror("Missing Dependencies", error_msg)
         return False
     
+    if errors:
+        error_msg = "❌ DEPENDENCY ERRORS!\n\n"
+        error_msg += "The following errors occurred:\n"
+        error_msg += "\n".join(f"• {err}" for err in errors) + "\n\n"
+        error_msg += "Try running: python fix_numpy.py"
+        
+        messagebox.showerror("Dependency Errors", error_msg)
+        return False
+    
+    print("✅ All dependencies checked successfully!")
     return True
 
 def check_permissions():
