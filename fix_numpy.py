@@ -16,7 +16,7 @@ def fix_numpy():
                       capture_output=True, text=True)
         
         print("2. Installing NumPy 1.26.4 (compatible with current modules)...")
-        result = subprocess.run([sys.executable, "-m", "pip", "install", "numpy==1.26.4"], 
+        result = subprocess.run([sys.executable, "-m", "pip", "install", "--force-reinstall", "numpy==1.26.4"], 
                                capture_output=True, text=True)
         
         if result.returncode == 0:

@@ -67,7 +67,7 @@ A comprehensive desktop application for tracking work time and detecting sleep p
    Or manually fix with:
    ```bash
    pip uninstall numpy -y
-   pip install numpy==1.26.4
+   pip install --force-reinstall numpy==1.26.4
    pip install -r requirements.txt
    ```
 
@@ -171,6 +171,7 @@ work_tracker/
 1. **NumPy Compatibility Error**
    ```
    A module that was compiled using NumPy 1.x cannot be run in NumPy 2.x
+   AttributeError: _ARRAY_API not found
    ```
    **Solution:**
    ```bash
@@ -179,7 +180,15 @@ work_tracker/
    Or manually:
    ```bash
    pip uninstall numpy -y
-   pip install numpy==1.26.4
+   pip install --force-reinstall numpy==1.26.4
+   pip install -r requirements.txt
+   ```
+   **If still not working:**
+   ```bash
+   # Complete virtual environment rebuild
+   rmdir /s venv
+   python -m venv venv
+   venv\Scripts\activate
    pip install -r requirements.txt
    ```
 

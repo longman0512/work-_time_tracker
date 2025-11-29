@@ -52,8 +52,10 @@ def check_dependencies():
     # Check for numpy compatibility issue
     try:
         import numpy as np
-        if hasattr(np, '__version__') and np.__version__.startswith('2.'):
-            print("Warning: NumPy 2.x detected. This may cause compatibility issues.")
+        if hasattr(np, '__version__') and (np.__version__.startswith('2.') or np.__version__ > '1.26.4'):
+            print(f"Warning: NumPy {np.__version__} detected. This will cause compatibility issues.")
+            print("Please run: python fix_numpy.py")
+            errors.append("NumPy version incompatible - run python fix_numpy.py")
     except:
         pass
     
